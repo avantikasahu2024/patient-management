@@ -32,13 +32,14 @@ public class PatientService {
     // READ BY ID
     public Patient getPatientById(Long id) {
 
-        return patientRepository.findById(id)
+        var result= patientRepository.findById(id)
                 .orElseThrow(() ->
                     new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Patient not found with ID: " + id
                     )
                 );
+        return result;
     }
 
     // UPDATE
